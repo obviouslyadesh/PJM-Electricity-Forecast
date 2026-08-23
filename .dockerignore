@@ -1,0 +1,10 @@
+notebooks/
+data/
+.git/
+.gitignore
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+venv/
+.venv/
+README.md

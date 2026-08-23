@@ -1,0 +1,13 @@
+services:
+  pjme-forecast:
+    build: .
+    image: pjme-forecast:latest
+    container_name: pjme-forecast
+    ports:
+      - "8503:8503"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+venv/
+.venv/
+.DS_Store
+data/pjme_clean.parquet
+data/pjme_features.parquet
+models/full_feature_history.parquet
+models/final_model.joblib
