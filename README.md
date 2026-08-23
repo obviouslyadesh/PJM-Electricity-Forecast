@@ -33,6 +33,8 @@ in `models/final_leaderboard.csv` and rendered in the Streamlit app's
 
 ```
 pjme-forecasting/
+├── app
+    └── app.py  #Streamlit
 ├── data/
 │   └── PJME_hourly.csv          # raw input (Datetime, PJME_MW)
 ├── notebooks/
@@ -42,8 +44,11 @@ pjme-forecasting/
 │   ├── 04_ml_models.ipynb             # Linear Regression, Random Forest, XGBoost, LightGBM
 │   └── 05_model_comparison.ipynb      # leaderboard, error analysis, final model export
 ├── models/                       # generated: metrics, trained model, deployment artifacts
-├── app/
-│   └── app.py                    # Streamlit forecasting dashboard
+├── src/           #Reproducible app structure
+│   └── features.py 
+    └── predict.py
+    └── preprocessing.py
+    └── train.py 
 ├── requirements.txt
 ├── Dockerfile
 ├── docker-compose.yml
@@ -105,7 +110,7 @@ history at every step.
 python -m venv .venv && source .venv/bin/activate      # optional but recommended
 pip install -r requirements.txt
 
-# 1. Run the notebooks in order (top to bottom, in Jupyter or via nbconvert)
+# 1. Run the notebooks in order (top to bottom, in Vscode or Colab or Jupyter)
 jupyter notebook notebooks/01_data_understanding.ipynb
 # ... 02, 03, 04, 05 ...
 
@@ -143,5 +148,5 @@ the PJME zone, `Datetime, PJME_MW`, ~145K hourly rows from Dec 2002 to Jan
   longer horizons and see the error-analysis section of notebook 05 before
   trusting forecasts much beyond ~48–72h.
 - This is a portfolio/learning project, not a production forecasting
-  system — no monitoring, drift detection, or automated retraining pipeline
+  system as there are no monitoring, drift detection or automated retraining pipeline
   is included.
